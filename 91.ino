@@ -1,10 +1,10 @@
 #include <Servo.h>
 
-// -------- Sensor 1 (Lid) --------
+// -------- Sensor 1  --------
 #define TRIG1 9
 #define ECHO1 10
 
-// -------- Sensor 2 (Bin Level) --------
+// -------- Sensor 2  --------
 #define TRIG2 6
 #define ECHO2 7
 
@@ -15,16 +15,14 @@
 #define GREEN_LED 3
 #define RED_LED 4
 
-// -------- Settings --------
 #define OPEN_DISTANCE 20
 #define FULL_DISTANCE 8
 
 Servo servo;
 
-// Store last valid bin state
 bool binFull = false;
 
-// -------- Distance Function --------
+// -------- Distance --------
 long getDistance(int trigPin, int echoPin)
 {
   long duration;
@@ -40,7 +38,7 @@ long getDistance(int trigPin, int echoPin)
 
   duration = pulseIn(echoPin, HIGH, 30000);
 
-  // No reading
+  // No reading Case
   if (duration == 0)
   {
     return -1;
@@ -104,7 +102,7 @@ void loop()
     }
   }
 
-  // -------- LED STATUS --------
+  // -------- LED --------
 
   if (binFull == true)
   {
